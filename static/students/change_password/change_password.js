@@ -20,18 +20,21 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     try {
-      const res = await fetch("http://localhost:8000/account/change-password/", {
-        method: "POST",
-        headers: {
-          "Authorization": `Bearer ${accessToken}`,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          old_password,
-          new_password,
-          confirm_password
-        })
-      });
+      const res = await fetch(
+        "https://doductien935.pythonanywhere.com/account/change-password/",
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            old_password,
+            new_password,
+            confirm_password,
+          }),
+        }
+      );
 
       const data = await res.json();
 

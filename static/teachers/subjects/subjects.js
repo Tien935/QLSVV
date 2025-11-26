@@ -25,12 +25,15 @@ let editingId = null; // lưu id khi đang sửa
 // ====================== 3. Hàm tải danh sách môn học ======================
 async function fetchSubjects() {
   try {
-    const res = await fetch("http://localhost:8000/api/courses/", {
-      headers: {
-        "Authorization": `Bearer ${accessToken}`,
-        "Content-Type": "application/json"
+    const res = await fetch(
+      "https://doductien935.pythonanywhere.com/api/courses/",
+      {
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          "Content-Type": "application/json",
+        },
       }
-    });
+    );
 
     if (!res.ok) throw new Error("Không thể tải danh sách môn học!");
     const data = await res.json();
@@ -66,13 +69,17 @@ function renderSubjects(subjects) {
   });
 
   // Gán sự kiện
-  document.querySelectorAll(".btn-edit").forEach(btn =>
-    btn.addEventListener("click", () => editSubject(btn.dataset.id))
-  );
+  document
+    .querySelectorAll(".btn-edit")
+    .forEach((btn) =>
+      btn.addEventListener("click", () => editSubject(btn.dataset.id))
+    );
 
-  document.querySelectorAll(".btn-delete").forEach(btn =>
-    btn.addEventListener("click", () => deleteSubject(btn.dataset.id))
-  );
+  document
+    .querySelectorAll(".btn-delete")
+    .forEach((btn) =>
+      btn.addEventListener("click", () => deleteSubject(btn.dataset.id))
+    );
 }
 
 // ====================== 5. Thêm hoặc cập nhật môn học ======================
@@ -80,7 +87,7 @@ async function saveSubject() {
   const subjectData = {
     CourseID: inputCode.value.trim(),
     CourseName: inputName.value.trim(),
-    Credit: parseInt(inputCredit.value)
+    Credit: parseInt(inputCredit.value),
   };
 
   if (!subjectData.CourseID || !subjectData.CourseName || !subjectData.Credit) {
@@ -89,21 +96,21 @@ async function saveSubject() {
   }
 
   try {
-    let url = "http://localhost:8000/api/courses/";
+    let url = "https://doductien935.pythonanywhere.com/api/courses/";
     let method = "POST";
 
     if (editingId) {
-      url = `http://localhost:8000/api/courses/${editingId}/`;
+      url = `https://doductien935.pythonanywhere.com/api/courses/${editingId}/`;
       method = "PUT";
     }
 
     const res = await fetch(url, {
       method: method,
       headers: {
-        "Authorization": `Bearer ${accessToken}`,
-        "Content-Type": "application/json"
+        Authorization: `Bearer ${accessToken}`,
+        "Content-Type": "application/json",
       },
-      body: JSON.stringify(subjectData)
+      body: JSON.stringify(subjectData),
     });
 
     if (!res.ok) throw new Error("Không thể lưu môn học!");
@@ -112,8 +119,7 @@ async function saveSubject() {
     form.reset();
     editingId = null;
     btnSave.textContent = "+ Thêm môn học";
-    setTimeout(fetchSubjects,300);
-
+    setTimeout(fetchSubjects, 300);
   } catch (error) {
     console.error(error);
     alert("Lỗi khi lưu môn học!");
@@ -123,12 +129,15 @@ async function saveSubject() {
 // ====================== 6. Chỉnh sửa môn học ======================
 async function editSubject(id) {
   try {
-    const res = await fetch(`http://localhost:8000/api/courses/${id}/`, {
-      headers: {
-        "Authorization": `Bearer ${accessToken}`,
-        "Content-Type": "application/json"
+    const res = await fetch(
+      `https://doductien935.pythonanywhere.com/api/courses/${id}/`,
+      {
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          "Content-Type": "application/json",
+        },
       }
-    });
+    );
 
     if (!res.ok) throw new Error("Không thể lấy thông tin môn học!");
 
@@ -150,16 +159,19 @@ async function deleteSubject(id) {
   if (!confirm("Bạn có chắc chắn muốn xóa môn học này?")) return;
 
   try {
-    const res = await fetch(`http://localhost:8000/api/courses/${id}/`, {
-      method: "DELETE",
-      headers: {
-        "Authorization": `Bearer ${accessToken}`
+    const res = await fetch(
+      `https://doductien935.pythonanywhere.com/api/courses/${id}/`,
+      {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+        },
       }
-    });
+    );
 
     if (!res.ok) throw new Error("Không thể xóa môn học!");
     alert("Đã xóa môn học thành công!");
-   
+
     setTimeout(fetchSubjects, 300);
   } catch (error) {
     console.error(error);

@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:8000/api/students/";
+const API_URL = "https://doductien935.pythonanywhere.com/api/students/";
 
 document.getElementById("formAdd").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -19,7 +19,7 @@ document.getElementById("formAdd").addEventListener("submit", async (e) => {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "Authorization": `Bearer ${token}`, // ✅ gửi token cho server
+        Authorization: `Bearer ${token}`, // ✅ gửi token cho server
       },
       body: JSON.stringify(studentData),
     });

@@ -26,12 +26,15 @@ const btnCancel = document.getElementById("btnCancel");
 // ========== 4. Gọi API lấy thông tin sinh viên ==========
 async function fetchStudentDetail() {
   try {
-    const res = await fetch(`http://localhost:8000/api/students/${studentIdToEdit}/`, {
-      headers: {
-        "Authorization": `Bearer ${accessToken}`,
-        "Content-Type": "application/json",
-      },
-    });
+    const res = await fetch(
+      `https://doductien935.pythonanywhere.com/api/students/${studentIdToEdit}/`,
+      {
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          "Content-Type": "application/json",
+        },
+      }
+    );
 
     if (!res.ok) throw new Error("Không thể tải thông tin sinh viên!");
 
@@ -44,7 +47,6 @@ async function fetchStudentDetail() {
     birthDateInput.value = data.birth_date || "01/01/2000";
     emailInput.value = data.email || "";
     addressInput.value = data.address || "";
-    
   } catch (error) {
     console.error(error);
     alert("Lỗi khi tải dữ liệu sinh viên!");
@@ -59,18 +61,21 @@ form.addEventListener("submit", async (e) => {
     full_name: fullNameInput.value.trim(),
     gender: genderInput.value,
     birth_date: birthDateInput.value,
-    address: addressInput.value
+    address: addressInput.value,
   };
 
   try {
-    const res = await fetch(`http://localhost:8000/api/students/${studentIdToEdit}/`, {
-      method: "PATCH",
-      headers: {
-        "Authorization": `Bearer ${accessToken}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(updatedData),
-    });
+    const res = await fetch(
+      `https://doductien935.pythonanywhere.com/api/students/${studentIdToEdit}/`,
+      {
+        method: "PATCH",
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(updatedData),
+      }
+    );
 
     if (!res.ok) throw new Error("Cập nhật thất bại!");
 

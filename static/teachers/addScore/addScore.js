@@ -26,22 +26,31 @@ const btnBack = document.getElementById("btnBack");
 async function loadData() {
   try {
     // --- Lấy thông tin sinh viên ---
-    const resStudent = await fetch(`http://localhost:8000/api/students/${studentCode}/`, {
-      headers: { Authorization: `Bearer ${accessToken}` },
-    });
+    const resStudent = await fetch(
+      `https://doductien935.pythonanywhere.com/api/students/${studentCode}/`,
+      {
+        headers: { Authorization: `Bearer ${accessToken}` },
+      }
+    );
     const student = await resStudent.json();
     studentInfoDiv.textContent = `Mã SV: ${student.student_id} | Họ tên: ${student.full_name}`;
 
     // --- Lấy danh sách môn học ---
-    const resCourses = await fetch("http://localhost:8000/api/courses/", {
-      headers: { Authorization: `Bearer ${accessToken}` },
-    });
+    const resCourses = await fetch(
+      "https://doductien935.pythonanywhere.com/api/courses/",
+      {
+        headers: { Authorization: `Bearer ${accessToken}` },
+      }
+    );
     const courses = await resCourses.json();
 
     // --- Lấy danh sách điểm của sinh viên ---
-    const resScores = await fetch(`http://localhost:8000/api/scores/?StudentCode=${studentCode}`, {
-      headers: { Authorization: `Bearer ${accessToken}` },
-    });
+    const resScores = await fetch(
+      `https://doductien935.pythonanywhere.com/api/scores/?StudentCode=${studentCode}`,
+      {
+        headers: { Authorization: `Bearer ${accessToken}` },
+      }
+    );
     const scores = await resScores.json();
 
     // Gộp dữ liệu môn học + điểm
@@ -60,11 +69,10 @@ function renderSubjectsWithScores(courses, scores) {
     subjectTableBody.innerHTML = `<tr><td colspan="9">Không có môn học nào!</td></tr>`;
     return;
   }
- 
 
   courses.forEach((course, index) => {
     // Tìm điểm tương ứng trong scores
-    const score = scores.find(s => s.CourseId === course.CourseID);
+    const score = scores.find((s) => s.CourseId === course.CourseID);
 
     const mid = score?.Midterm ?? "";
     const fin = score?.Final ?? "";
@@ -78,11 +86,19 @@ function renderSubjectsWithScores(courses, scores) {
       <td>${course.CourseID}</td>
       <td>${course.CourseName}</td>
       <td>${course.Credit}</td>
-      <td><input type="number" class="score-input" data-course="${course.CourseID}" data-type="Attendance" min="0" max="10" step="0.1" value="${att}"></td>
-      <td><input type="number" class="score-input" data-course="${course.CourseID}" data-type="Midterm" min="0" max="10" step="0.1" value="${mid}"></td>
-      <td><input type="number" class="score-input" data-course="${course.CourseID}" data-type="Final" min="0" max="10" step="0.1" value="${fin}"></td>
+      <td><input type="number" class="score-input" data-course="${
+        course.CourseID
+      }" data-type="Attendance" min="0" max="10" step="0.1" value="${att}"></td>
+      <td><input type="number" class="score-input" data-course="${
+        course.CourseID
+      }" data-type="Midterm" min="0" max="10" step="0.1" value="${mid}"></td>
+      <td><input type="number" class="score-input" data-course="${
+        course.CourseID
+      }" data-type="Final" min="0" max="10" step="0.1" value="${fin}"></td>
       <td>${total}</td>
-      <td style="color:${result.includes('Đạt') ? 'green' : 'red'};">${result}</td>
+      <td style="color:${
+        result.includes("Đạt") ? "green" : "red"
+      };">${result}</td>
     `;
     subjectTableBody.appendChild(row);
   });
@@ -94,7 +110,7 @@ btnSave.addEventListener("click", async () => {
   const grouped = {};
 
   // Gom điểm theo CourseID
-  inputs.forEach(input => {
+  inputs.forEach((input) => {
     const courseId = input.dataset.course;
     const type = input.dataset.type;
     const value = parseFloat(input.value);
@@ -118,24 +134,27 @@ btnSave.addEventListener("click", async () => {
     for (const item of updates) {
       // Kiểm tra xem đã có record Score chưa
       const existingRes = await fetch(
-        `http://localhost:8000/api/scores/?StudentCode=${item.StudentCode}&CourseId=${item.CourseId}`,
+        `https://doductien935.pythonanywhere.com/api/scores/?StudentCode=${item.StudentCode}&CourseId=${item.CourseId}`,
         { headers: { Authorization: `Bearer ${accessToken}` } }
       );
       const existing = await existingRes.json();
 
       if (existing.length > 0) {
         // Đã có -> PUT cập nhật
-        await fetch(`http://localhost:8000/api/scores/${existing[0].id}/`, {
-          method: "PUT",
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(item),
-        });
+        await fetch(
+          `https://doductien935.pythonanywhere.com/api/scores/${existing[0].id}/`,
+          {
+            method: "PUT",
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(item),
+          }
+        );
       } else {
         // Chưa có -> POST tạo mới
-        await fetch("http://localhost:8000/api/scores/", {
+        await fetch("https://doductien935.pythonanywhere.com/api/scores/", {
           method: "POST",
           headers: {
             Authorization: `Bearer ${accessToken}`,

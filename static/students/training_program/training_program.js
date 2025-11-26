@@ -14,12 +14,15 @@
 
   async function fetchSubjects() {
     try {
-      const res = await fetch("http://localhost:8000/api/courses/", {
-        headers: {
-          "Authorization": `Bearer ${trainingAccessToken}`,
-          "Content-Type": "application/json"
+      const res = await fetch(
+        "https://doductien935.pythonanywhere.com/api/courses/",
+        {
+          headers: {
+            Authorization: `Bearer ${trainingAccessToken}`,
+            "Content-Type": "application/json",
+          },
         }
-      });
+      );
 
       if (!res.ok) throw new Error("Không thể tải danh sách môn học!");
       const data = await res.json();

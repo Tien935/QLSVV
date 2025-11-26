@@ -1,7 +1,6 @@
 (() => {
   // ========== 1. Kiểm tra đăng nhập ==========
 
-  
   const gradeAccessToken = localStorage.getItem("access_token");
   const gradeUserRole = localStorage.getItem("user_role");
   if (!gradeAccessToken) {
@@ -20,14 +19,17 @@
   async function loadData() {
     try {
       // --- Lấy danh sách môn học ---
-      const resCourses = await fetch("http://localhost:8000/api/courses/", {
-        headers: { Authorization: `Bearer ${gradeAccessToken}` },
-      });
+      const resCourses = await fetch(
+        "https://doductien935.pythonanywhere.com/api/courses/",
+        {
+          headers: { Authorization: `Bearer ${gradeAccessToken}` },
+        }
+      );
       const courses = await resCourses.json();
 
       // --- Lấy danh sách điểm của sinh viên ---
       const resScores = await fetch(
-        `http://localhost:8000/api/scores/?StudentCode=${studentCode}`,
+        `https://doductien935.pythonanywhere.com/api/scores/?StudentCode=${studentCode}`,
         { headers: { Authorization: `Bearer ${gradeAccessToken}` } }
       );
       const scores = await resScores.json();
@@ -50,17 +52,13 @@
     }
 
     courses.forEach((course, index) => {
-      const score = scores.find(s => s.CourseId === course.CourseID);
+      const score = scores.find((s) => s.CourseId === course.CourseID);
 
       const att = score?.Attendance ?? "";
       const mid = score?.Midterm ?? "";
       const fin = score?.Final ?? "";
       const total = score?.Total ?? "";
-      const result = score
-        ? total >= 5
-          ? "✅ Đạt"
-          : "❌ Rớt"
-        : "-";
+      const result = score ? (total >= 5 ? "✅ Đạt" : "❌ Rớt") : "-";
 
       const row = document.createElement("tr");
       row.innerHTML = `
@@ -72,7 +70,9 @@
         <td>${mid}</td>
         <td>${fin}</td>
         <td>${total}</td>
-        <td style="color:${result.includes("Đạt") ? "green" : "red"};">${result}</td>
+        <td style="color:${
+          result.includes("Đạt") ? "green" : "red"
+        };">${result}</td>
       `;
       subjectTableBody.appendChild(row);
     });
@@ -80,5 +80,4 @@
 
   // ========== 7. Khởi chạy ==========
   loadData();
-
 })();

@@ -13,11 +13,14 @@ async function login() {
 
   try {
     console.log("📤 Gửi request...");
-    const response = await fetch("http://localhost:8000/account/login/", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password }),
-    });
+    const response = await fetch(
+      "https://doductien935.pythonanywhere.com/account/login/",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      }
+    );
     console.log("📩 Nhận phản hồi:", response);
 
     let data;
@@ -42,8 +45,7 @@ async function login() {
     localStorage.setItem("access_token", data.access_token);
     localStorage.setItem("refresh_token", data.refresh_token);
     localStorage.setItem("user_role", data.user.role);
-    localStorage.setItem("student_id",data.student_id);
-
+    localStorage.setItem("student_id", data.student_id);
 
     console.log("🎯 Đăng nhập thành công:", data.user.role);
 
@@ -54,7 +56,6 @@ async function login() {
     } else {
       alert("Không xác định vai trò người dùng!");
     }
-
   } catch (error) {
     console.error("💥 Lỗi khi fetch:", error);
     errorMsg.textContent = "Không thể kết nối tới server!";

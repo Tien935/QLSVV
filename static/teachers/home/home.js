@@ -5,7 +5,7 @@ const userRole = localStorage.getItem("user_role");
 if (!accessToken) {
   alert("Vui lòng đăng nhập trước!");
   window.location.href = "../../index.html";
-} else if (userRole !== "Admin") {  
+} else if (userRole !== "Admin") {
   alert("Bạn không có quyền truy cập trang này!");
   window.location.href = "../../index.html";
 }
@@ -21,12 +21,15 @@ let allStudents = []; // dữ liệu sinh viên từ backend
 // ========== 3. Gọi API lấy danh sách sinh viên ==========
 async function fetchStudents() {
   try {
-    const res = await fetch("http://localhost:8000/api/students/", {
-      headers: {
-        "Authorization": `Bearer ${accessToken}`,
-        "Content-Type": "application/json",
-      },
-    });
+    const res = await fetch(
+      "https://doductien935.pythonanywhere.com/api/students/",
+      {
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          "Content-Type": "application/json",
+        },
+      }
+    );
 
     if (!res.ok) {
       throw new Error("Không thể tải danh sách sinh viên!");
@@ -61,7 +64,9 @@ function renderTable(data) {
       <td>
         <button class="btnEdit" data-id="${sv.student_id}">Sửa</button>
         <button class="btnDelete" data-id="${sv.student_id}">Xóa</button>
-        <button class="btnAddScore" data-id="${sv.student_id}">Thêm điểm</button>
+        <button class="btnAddScore" data-id="${
+          sv.student_id
+        }">Thêm điểm</button>
       </td>
     `;
     tableBody.appendChild(row);
@@ -91,7 +96,7 @@ function attachActionEvents() {
   //Nhập điểm
   document.querySelectorAll(".btnAddScore").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const id  = btn.getAttribute("data-id");
+      const id = btn.getAttribute("data-id");
       addScore(id);
     });
   });
@@ -103,18 +108,20 @@ function editStudent(id) {
   window.location.href = "../edit/edit.html";
 }
 
-
 //Hàm xóa sinh viên
 async function deleteStudent(id) {
   if (!confirm("Bạn có chắc chắn muốn xóa sinh viên này?")) return;
 
   try {
-    const res = await fetch(`http://localhost:8000/api/students/${id}/`, {
-      method: "DELETE",
-      headers: {
-        "Authorization": `Bearer ${accessToken}`,
-      },
-    });
+    const res = await fetch(
+      `https://doductien935.pythonanywhere.com/api/students/${id}/`,
+      {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+        },
+      }
+    );
 
     if (res.ok) {
       alert("Đã xóa sinh viên thành công!");
@@ -132,10 +139,8 @@ async function deleteStudent(id) {
 async function addScore(id) {
   localStorage.setItem("addScoreID", id);
 
-  window.location.href="../addScore/addScore.html";
+  window.location.href = "../addScore/addScore.html";
 }
-
-
 
 // ========== 6. Xử lý tìm kiếm theo mã sinh viên ==========
 btnSearch.addEventListener("click", () => {
@@ -145,8 +150,6 @@ btnSearch.addEventListener("click", () => {
   );
   renderTable(filtered);
 });
-
-
 
 // ========== 8. Chuyển sang trang thêm sinh viên ==========
 btnAdd.addEventListener("click", () => {
